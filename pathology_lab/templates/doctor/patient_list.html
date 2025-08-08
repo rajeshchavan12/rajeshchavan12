@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Patients{% endblock %}
+
+{% block content %}
+  <h2>Patients</h2>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if patients %}
+    <ul>
+      {% for patient in patients %}
+        <li>
+          <strong>{{ patient.user.get_full_name|default:patient.user.username }}</strong>
+          (Age: {{ patient.age|default:"N/A" }}, BMI: {{ patient.bmi|default:"N/A" }})
+          <ul>
+            {% for report in patient.testreport_set.all %}
+              <li>
+                {{ report.test.name }} on {{ report.created_at|date:"Y-m-d" }}
+                - Prediction: {{ report.prediction|floatformat:2|default:"Not run" }}
+                <a href="{% url 'predict_diabetes' report.id %}">Run Prediction</a>
+              </li>
+            {% empty %}
+              <li>No reports for this patient.</li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No patients found.</p>
+  {% endif %}
+{% endblock %}

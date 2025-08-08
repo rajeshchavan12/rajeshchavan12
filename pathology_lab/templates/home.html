@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <h2>Welcome, {{ user.username }}!</h2>
+  <p>Your role is: {{ user.role }}</p>
+
+  {% if user.role == 'patient' %}
+    <h3>Your Test Reports</h3>
+    <p>Click on the "View My Reports" link in the navigation bar to see your test reports.</p>
+  {% elif user.role == 'doctor' %}
+    <h3>Your Patients</h3>
+    <p>Click on the "View Patients" link in the navigation bar to see the list of patients.</p>
+  {% elif user.role == 'admin' %}
+    <h3>Admin Dashboard</h3>
+    <p>Manage users, tests, and reports from the <a href="{% url 'admin:index' %}">admin panel</a>.</p>
+  {% endif %}
+{% endblock %}
